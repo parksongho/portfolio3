@@ -1,0 +1,237 @@
+/* ===== 기본 설정 ===== */
+:root {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --bg-color: #ffffff;
+  --text-color: #2c3e50;
+  --bg-dark: #121212;
+  --text-dark: #f0f0f0;
+  --transition: all 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: var(--transition);
+}
+
+/* ===== 다크 모드 ===== */
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* ===== 네비게이션 스타일 ===== */
+.navbar {
+  width: 100%;
+  background-color: var(--primary-color);
+  padding: 1rem;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  flex-wrap: wrap;
+}
+
+.nav-logo {
+  font-weight: bold;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-menu li a:hover {
+  color: #ffd700;
+}
+
+/* ===== 햄버거 버튼 (모바일용) ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: white;
+  margin: 4px 0;
+  transition: 0.3s;
+}
+
+/* ===== 모바일 대응 ===== */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 1rem;
+    top: 70px;
+    background-color: var(--primary-color);
+    border-radius: 6px;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-controls {
+    margin-top: 1rem;
+  }
+}
+
+/* ===== Hero 섹션 ===== */
+.hero-main {
+  padding: 4rem 1rem;
+  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  color: white;
+  text-align: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-text {
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-top: 10px;
+}
+
+.hero-buttons {
+  margin-top: 12px;
+}
+
+.hero-buttons a {
+  margin: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: white;
+  color: var(--primary-color);
+}
+.btn-primary:hover {
+  background-color: #f2f2f2;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid white;
+  color: white;
+}
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hero-image {
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .hero-content {
+    padding: 60px 40px;
+  }
+}
+
+/* ===== Contact Form ===== */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+  margin: auto;
+}
+
+.contact input,
+.contact textarea {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+.contact button {
+  padding: 0.75rem;
+  background-color: var(--primary-color);
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.contact button:hover {
+  background-color: var(--secondary-color);
+}
+
+#formMessage {
+  color: green;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ===== Footer ===== */
+.footer {
+  padding: 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  text-align: center;
+}
+
+.footer-social img {
+  margin: 0 0.5rem;
+  vertical-align: middle;
+}

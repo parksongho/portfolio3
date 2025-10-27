@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>박성호 - 자바 풀스택 개발자</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --card-bg: #f9f9f9;
+      --card-bg-dark: #1e1e1e;
+      --text-color: #2c3e50;
+      --text-color-dark: #f0f0f0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: white;
+      color: var(--text-color);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-color: #121212;
+      color: var(--text-color-dark);
+    }
+
+    #darkModeToggle {
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      margin-left: 10px;
+    }
+
+    section {
+      padding: 60px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark-mode .card {
+      background-color: var(--card-bg-dark);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+    }
+
+    .card p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .hero-social {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.5rem;
+    }
+
+    /* 연락처 섹션 */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    form input, form textarea, form button {
+      font-size: 1rem;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 100%;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    form button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: var(--secondary-color);
+    }
+
+    body.dark-mode form input,
+    body.dark-mode form textarea {
+      background-color: #2a2a2a;
+      color: #f0f0f0;
+      border-color: #444;
+    }
+
+    body.dark-mode form button {
+      background-color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ 헤더 -->
+  <header>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span>🧑‍💻</span> <span id="name-label">박성호</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#home">홈</a></li>
+          <li><a href="#about">소개</a></li>
+          <li><a href="#skills">기술</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#contact">연락처</a></li>
+        </ul>
+        <div>
+          <select id="languageSelect">
+            <option value="ko">🇰🇷</option>
+            <option value="en">🇺🇸</option>
+          </select>
+          <button id="darkModeToggle">🌙</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ✅ Hero 섹션 -->
+  <section class="hero-main" id="home">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-text" data-aos="fade-up">
+          <h1>안녕하세요! 저는 <strong>박성호</strong> 입니다</h1>
+          <p>Java FullStack Developer</p>
+          <p>사용자 경험을 중시하는 자바 풀스택 개발자입니다.<br>새로운 기술을 배우고, 클린하고 효율적인 코드를 지향합니다.</p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn-primary">프로젝트 보기</a>
+            <a href="resume.pdf" download class="btn-secondary">이력서 다운로드</a>
+          </div>
+        </div>
+        <div class="hero-image" data-aos="zoom-in">
+          <img src="images/5dd56472209752aa581d9375cc2e5cc23667eb50_high.webp" alt="캐릭터 이미지" class="gradient-border"/>
+        </div>
+      </div>
+
+      <div class="hero-social" data-aos="fade-up">
+        <div class="social-links">
+          <a href="https://github.com/" target="_blank">🐱</a>
+          <a href="https://mail.google.com/" target="_blank">📧</a>
+          <a href="https://your-portfolio.com" target="_blank">🌐</a>
+          <a href="https://mail.naver.com" target="_blank">📨</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ 소개 -->
+  <section id="about">
+    <div class="container" data-aos="fade-right">
+      <h2>소개</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">👨‍💻</div>
+          <h3>경력</h3>
+          <p></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌱</div>
+          <h3>성장</h3>
+          <p>끊임없이 배우며 최신 기술을 프로젝트에 적용하는 것을 즐깁니다</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ 기술 -->
+  <section id="skills">
+    <div class="container" data-aos="fade-left">
+      <h2>기술</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">☕</div>
+          <h3>백엔드</h3>
+          <p>Java</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <h3>프론트엔드</h3>
+          <p>HTML, CSS, JavaScript.css</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>도구</h3>
+          <p>Git, VSCode</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ 프로젝트 -->
+  <section id="projects">
+    <div class="container" data-aos="fade-up">
+      <h2>프로젝트</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📝</div>
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3></h3>
+          <p></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ 연락처 -->
+  <section id="contact">
+    <div class="container" data-aos="fade-up">
+      <h2>연락처</h2>
+      <div class="card">
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="이름" required />
+          <input type="email" id="email" placeholder="이메일" required />
+          <textarea id="message" rows="5" placeholder="메시지" required></textarea>
+          <button type="submit">보내기</button>
+          <p id="formMessage"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ 푸터 -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 박성호. 모든 권리 보유.</p>
+      <div class="footer-social">
+        <a href="https://github.com/" target="_blank"><img src="images/github-original.svg" width="24"/></a>
+        <a href="https://mail.naver.com"><img src="images/NaverEmail.png" width="24"/></a>
+        <a href="https://mail.google.com"><img src="images/Gmail_icon_(2020).svg.webp" width="24"/></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ✅ 스크립트 -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script>
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    window.addEventListener('load', () => {
+      if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+        darkModeToggle.textContent = '☀️';
+      } else {
+        darkModeToggle.textContent = '🌙';
+      }
+    });
+
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('darkMode', 'enabled');
+        darkModeToggle.textContent = '☀️';
+      } else {
+        localStorage.setItem('darkMode', 'disabled');
+        darkModeToggle.textContent = '🌙';
+      }
+    });
+  </script>
+</body>
+</html>
